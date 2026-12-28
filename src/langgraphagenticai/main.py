@@ -18,7 +18,10 @@ implementing exception handling for robustness.
         st.error("Error Failed to load user from the UI")
         return
     
-    user_message = st.chat_input("Enter your message")
+    if st.session_state.IsFetchButtonClicked:
+        user_message = st.session_state.timeframe
+    else:
+        user_message =st.chat_input("Enter your message")
 
     if user_message:
         try:
