@@ -28,5 +28,10 @@ class LoadStreamLitUI:
                     st.warning("Please enter you GROQ API key to proceed. Look from https://console.groq.com/playground?model=qwen/qwen3.8-27b here if not have ")
 
             self.user_controls["selected_usecase"] = st.selectbox("Select Usecases",usecase_options)
-        
+
+            if self.user_controls["selected_usecase"] == "Chatbot with Web":
+                os.environ["TAVILY_API_KEY"]=self.user_controls["TAVILY_API_KEY"] = st.session_state["TAVILY_API_KEY"] =st.text_input("TAVILY_API_KEY",type="password")
+
+                if not self.user_controls["TAVILY_API_KEY"]:
+                    st.warning("Please enter your TAVILY_API_KEY key to proceed. Don;t have please go to tavily website: https://app.tavily.com/home ")
         return self.user_controls
